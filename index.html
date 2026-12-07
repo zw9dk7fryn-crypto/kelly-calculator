@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Size a Polymarket bet with the Kelly criterion. Quarter Kelly, 5% cap.">
+  <meta name="theme-color" content="#f3f0e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121411" media="(prefers-color-scheme: dark)">
+  <title>Kelly calculator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e56'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="title">
+      <h1>Kelly</h1>
+      <p>Polymarket bet size</p>
+    </header>
+
+    <section id="result" class="result is-empty" aria-live="polite" aria-atomic="true">
+      <p id="eyebrow" class="eyebrow"></p>
+      <p id="headline" class="headline">—</p>
+      <p id="caption" class="caption"></p>
+      <p id="detail" class="detail"></p>
+      <p id="note" class="note"></p>
+    </section>
+
+    <form id="form" autocomplete="off">
+      <div class="control">
+        <label for="bankroll">Bankroll</label>
+        <div class="field">
+          <span class="affix" aria-hidden="true">$</span>
+          <input id="bankroll" name="bankroll" inputmode="decimal" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="1000" aria-describedby="bankroll-hint">
+        </div>
+        <p id="bankroll-hint" class="hint"></p>
+      </div>
+
+      <div class="control">
+        <label for="price">Share price</label>
+        <div class="field">
+          <input id="price" name="share-price" inputmode="decimal" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="40 or 0.40" aria-describedby="price-hint">
+          <span id="price-readout" class="readout" aria-hidden="true"></span>
+        </div>
+        <p id="price-hint" class="hint"></p>
+      </div>
+
+      <div class="control">
+        <label for="probability">Your probability</label>
+        <div class="field">
+          <input id="probability" name="win-probability" inputmode="decimal" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="55" aria-describedby="probability-hint">
+          <span class="affix" aria-hidden="true">%</span>
+        </div>
+        <p id="probability-hint" class="hint"></p>
+      </div>
+    </form>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <div class="control">
+          <label for="fraction">Kelly fraction</label>
+          <div class="field">
+            <input id="fraction" name="kelly-fraction" inputmode="decimal" enterkeyhint="next" autocapitalize="off" spellcheck="false" value="0.25" aria-describedby="fraction-hint">
+          </div>
+          <p id="fraction-hint" class="hint">0.25 is quarter Kelly. 1 is full Kelly.</p>
+        </div>
+        <div class="control">
+          <label for="maxPct">Max bet</label>
+          <div class="field">
+            <input id="maxPct" name="max-bet-percent" inputmode="decimal" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="5" aria-describedby="max-hint">
+            <span class="affix" aria-hidden="true">%</span>
+          </div>
+          <p id="max-hint" class="hint">Percent of bankroll.</p>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <p id="disclaimer">Quarter Kelly with a 5% cap to avoid going broke. Not financial advice.</p>
+    </footer>
+  </main>
+  <noscript>
+    <p class="noscript">This calculator needs JavaScript.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>
